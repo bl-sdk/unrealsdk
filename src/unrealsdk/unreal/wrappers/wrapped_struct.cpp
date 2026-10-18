@@ -1,4 +1,5 @@
 #include "unrealsdk/pch.h"
+#include <cstring>
 #include "unrealsdk/unreal/wrappers/wrapped_struct.h"
 #include "unrealsdk/unreal/cast.h"
 #include "unrealsdk/unreal/classes/ustruct.h"
@@ -16,6 +17,15 @@ void copy_struct(uintptr_t dest, const WrappedStruct& src) {
             src.type->Name(), src.base.get());
         return;
     }
+
+#if UNREALSDK_FLAVOUR == UNREALSDK_FLAVOUR_OAK2
+    // BL4 JunkId is an opaque four-byte handle with no reflected properties.
+    if (src.type->get_struct_size() == sizeof(uint32_t)
+        && src.type->get_path_name() == L"/Script/GbxGame.JunkId") {
+        std::memcpy(reinterpret_cast<void*>(dest), src.base.get(), sizeof(uint32_t));
+        return;
+    }
+#endif
 
     for (const auto& prop : src.type->properties()) {
         cast(prop, [dest, &src]<typename T>(const T* prop) {
