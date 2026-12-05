@@ -83,7 +83,7 @@ flazyobjectpath_tag_type flazyobjectpath_tag_ptr;
 }  // namespace
 
 void BL3Hook::find_persistent_obj_ptrs(void) {
-    auto set_soft_obj_ptr = SET_SOFT_OBJ_PTR_PATTERN.sigscan_nullable();
+    const auto set_soft_obj_ptr = SET_SOFT_OBJ_PTR_PATTERN.sigscan_nullable();
 
     fsoftobjectpath_constructor_ptr = read_offset<fsoftobjectpath_constructor_func>(
         set_soft_obj_ptr + SOFT_OBJ_PATH_CONSTRUCTOR_OFFSET);
@@ -95,7 +95,7 @@ void BL3Hook::find_persistent_obj_ptrs(void) {
     LOG(MISC, "FSoftObjectPath::CurrentTag: {:p}",
         reinterpret_cast<const void*>(fsoftobjectpath_tag_ptr));
 
-    auto set_lazy_obj_ptr = SET_LAZY_OBJ_PTR_PATTERN.sigscan_nullable();
+    const auto set_lazy_obj_ptr = SET_LAZY_OBJ_PTR_PATTERN.sigscan_nullable();
 
     flazyobjectpath_constructor_ptr = read_offset<flazyobjectpath_constructor_func>(
         set_lazy_obj_ptr + LAZY_OBJ_PATH_CONSTRUCTOR_OFFSET);

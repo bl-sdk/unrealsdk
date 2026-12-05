@@ -27,7 +27,7 @@ void UnrealPointerControl::destroy_object(void) {
             auto struct_type = this->metadata.struct_type;
             if (struct_type != nullptr) {
                 // Need to reconstruct the base address, since our pointer may be elsewhere
-                auto struct_base =
+                const auto struct_base =
                     reinterpret_cast<uintptr_t>(this) + sizeof(impl::UnrealPointerControl);
 
                 destroy_struct(struct_type, struct_base);

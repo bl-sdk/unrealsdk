@@ -48,7 +48,7 @@ UNREALSDK_CAPI(, void, bound_function_call_with_params, const BoundFunction* sel
 UNREALSDK_CAPI(, void, bound_function_call_with_params, const BoundFunction* self, void* params) {
     const locks::FunctionCall lock{};
 
-    auto original_flags = self->func->FunctionFlags();
+    const auto original_flags = self->func->FunctionFlags();
     self->func->FunctionFlags() |= UFunction::FUNC_NATIVE;
 
     // Calling process event itself does hold the lock, but we also need to guard messing with the

@@ -14,7 +14,8 @@ std::recursive_mutex load_package_mutex;
 }  // namespace
 
 bool FunctionCall::enabled(void) {
-    static auto enabled = config::get_bool("unrealsdk.locking_function_calls").value_or(false);
+    static const auto enabled =
+        config::get_bool("unrealsdk.locking_function_calls").value_or(false);
     return enabled;
 }
 
@@ -31,7 +32,7 @@ FunctionCall::~FunctionCall() {
 }
 
 bool LoadPackage::enabled(void) {
-    static auto enabled = config::get_bool("unrealsdk.locking_load_package").value_or(false);
+    static const auto enabled = config::get_bool("unrealsdk.locking_load_package").value_or(false);
     return enabled;
 }
 

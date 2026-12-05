@@ -102,9 +102,9 @@ void BL4Hook::find_fname_funcs(void) {
     LOG(MISC, "FNamePool sig: {:p}/{:p}", reinterpret_cast<void*>(pgo_addr),
         reinterpret_cast<void*>(non_pgo_addr));
 
-    auto name_pool_base = pgo_addr == 0 ? non_pgo_addr : pgo_addr;
-    auto ptr_offset = pgo_addr == 0 ? FNAMEPOOL_NON_PGO_PTR_OFFSET : FNAMEPOOL_PGO_PTR_OFFSET;
-    auto initialized_offset =
+    const auto name_pool_base = pgo_addr == 0 ? non_pgo_addr : pgo_addr;
+    const auto ptr_offset = pgo_addr == 0 ? FNAMEPOOL_NON_PGO_PTR_OFFSET : FNAMEPOOL_PGO_PTR_OFFSET;
+    const auto initialized_offset =
         pgo_addr == 0 ? FNAMEPOOL_NON_PGO_INITIALIZED_OFFSET : FNAMEPOOL_PGO_INITIALIZED_OFFSET;
 
     name_pool_ptr = read_offset<decltype(name_pool_ptr)>(name_pool_base + ptr_offset);

@@ -14,15 +14,15 @@ PropTraits<ZBoolProperty>::Value PropTraits<ZBoolProperty>::get(
     const ZBoolProperty* prop,
     uintptr_t addr,
     const UnrealPointer<void>& /*parent*/) {
-    auto mask = prop->FieldMask();
-    auto* bitfield = reinterpret_cast<decltype(mask)*>(addr);
+    const auto mask = prop->FieldMask();
+    const auto* bitfield = reinterpret_cast<decltype(mask)*>(addr);
 
     return (*bitfield & mask) != 0;
 }
 
 void PropTraits<ZBoolProperty>::set(const ZBoolProperty* prop, uintptr_t addr, const Value& value) {
-    auto mask = prop->FieldMask();
-    auto* bitfield = reinterpret_cast<decltype(mask)*>(addr);
+    const auto mask = prop->FieldMask();
+    auto* bitfield = reinterpret_cast<std::remove_const_t<decltype(mask)>*>(addr);
 
     if (value) {
         *bitfield |= mask;

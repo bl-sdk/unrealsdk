@@ -43,7 +43,7 @@ constexpr Pattern<22> SIG_LOAD_PACKAGE{
 };
 
 UObject* load_package_hook(const UObject* outer, const wchar_t* name, uint32_t flags) {
-    static auto bypass_startup_file =
+    static const auto bypass_startup_file =
         config::get_bool("unrealsdk.bypass_startup_file").value_or(false);
 
     if (!bypass_startup_file) {
@@ -209,7 +209,7 @@ constexpr Pattern<46> SIG_GET_EXPORT_PATH_NAME{
 };
 
 // NOLINTBEGIN(readability-identifier-naming)
-using create_export_func = UObject* (*)(ULinkerLoad * self, int32_t index);
+using create_export_func = UObject* (*)(ULinkerLoad* self, int32_t index);
 create_export_func create_export_ptr{nullptr};
 
 using get_export_path_name_func = void (*)(ULinkerLoad* self,
@@ -219,7 +219,7 @@ using get_export_path_name_func = void (*)(ULinkerLoad* self,
                                            bool bResolveForcedExports);
 get_export_path_name_func get_export_path_name_ptr{nullptr};
 
-using static_load_object_func = UObject* (*)(UClass * ObjectClass,
+using static_load_object_func = UObject* (*)(UClass* ObjectClass,
                                              UObject* InOuter,
                                              wchar_t* InName,
                                              wchar_t* Filename,
@@ -236,7 +236,7 @@ UObject* create_export_hook(ULinkerLoad* self, int32_t index) {
     // so that we can forward it to load the object from its actual package. But since this function
     // gets called with different linkers ( even when loading the startup file ) we only want to
     // effect the startup linker everything else should fallthrough normally.
-    auto self_intptr = reinterpret_cast<uintptr_t>(self);
+    const auto self_intptr = reinterpret_cast<uintptr_t>(self);
     if (should_set_startup_linker && startup_linker == 0) {
         startup_linker = self_intptr;
         should_set_startup_linker = false;

@@ -9,7 +9,7 @@ bool TReferenceController::remove_weak_ref(void) {
         return false;
     }
 
-    static auto idx =
+    static const auto idx =
         config::get_int("unrealsdk.treference_controller_destructor_vf_index").value_or(1);
 
     reinterpret_cast<void (*)(TReferenceController* self, uint32_t should_delete)>(
@@ -21,7 +21,7 @@ bool TReferenceController::remove_strong_ref(void) {
     if (--this->ref_count > 0) {
         return false;
     }
-    static auto idx =
+    static const auto idx =
         config::get_int("unrealsdk.treference_controller_destroy_obj_vf_index").value_or(0);
     reinterpret_cast<void (*)(TReferenceController* self)>(this->vftable[idx])(this);
 

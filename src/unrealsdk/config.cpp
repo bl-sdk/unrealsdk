@@ -40,7 +40,7 @@ std::filesystem::path get_base_config_file_path(void) {
 
     std::string filename = DEFAULT_CONFIG_FILE_NAME;
 
-    auto num_chars = GetEnvironmentVariableA(CONFIG_FILE_ENV_VAR, nullptr, 0);
+    const auto num_chars = GetEnvironmentVariableA(CONFIG_FILE_ENV_VAR, nullptr, 0);
     if (num_chars != 0) {
         // The size returned when the buffer is too small includes the null terminator
         std::string env_var_name(num_chars, '\0');
@@ -97,7 +97,8 @@ void recursive_merge_table(toml::table& base, const toml::table& overrides) {
 }  // namespace
 
 void load(void) {
-    auto load_config_file = [](const std::filesystem::path&& path) -> std::optional<toml::table> {
+    const auto load_config_file =
+        [](const std::filesystem::path&& path) -> std::optional<toml::table> {
         if (!std::filesystem::exists(path)) {
             return std::nullopt;
         }

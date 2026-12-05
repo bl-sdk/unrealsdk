@@ -25,7 +25,7 @@ std::pair<uintptr_t, size_t> get_exe_range(void) {
     auto dos_header = reinterpret_cast<IMAGE_DOS_HEADER*>(allocation_base);
     auto nt_header = reinterpret_cast<IMAGE_NT_HEADERS*>(reinterpret_cast<uint8_t*>(allocation_base)
                                                          + dos_header->e_lfanew);
-    auto module_length = nt_header->OptionalHeader.SizeOfImage;
+    const auto module_length = nt_header->OptionalHeader.SizeOfImage;
 
     range = {reinterpret_cast<uintptr_t>(allocation_base), module_length};
 

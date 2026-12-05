@@ -44,15 +44,17 @@ UnmanagedFString::UnmanagedFString(std::string_view str)
 UnmanagedFString::UnmanagedFString(std::wstring_view str)
     : TArray{.data = nullptr, .count = 0, .max = 0} {
     if (!str.empty()) {
-        auto size = valid_size(str);
+        const auto size = valid_size(str);
         this->resize(size);
         memcpy(this->data, str.data(), size * sizeof(*this->data));
     }
 }
 UnmanagedFString::UnmanagedFString(UnmanagedFString&& other) noexcept
-    : TArray{.data = std::exchange(other.data, nullptr),
-             .count = std::exchange(other.count, 0),
-             .max = std::exchange(other.max, 0)} {}
+    : TArray{
+          .data = std::exchange(other.data, nullptr),
+          .count = std::exchange(other.count, 0),
+          .max = std::exchange(other.max, 0),
+      } {}
 
 UnmanagedFString& UnmanagedFString::operator=(std::string_view str) {
     return *this = UnmanagedFString{str};

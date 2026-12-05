@@ -61,7 +61,7 @@ UNREALSDK_CAPI(, bool, remove_command, const wchar_t* cmd, size_t size);
 UNREALSDK_CAPI(, bool, remove_command, const wchar_t* cmd, size_t size) {
     std::wstring lower_cmd(size, '\0');
     std::transform(cmd, cmd + size, lower_cmd.begin(), &std::towlower);
-    auto iter = commands.find(lower_cmd);
+    const auto iter = commands.find(lower_cmd);
 
     if (iter == commands.end()) {
         return false;
@@ -84,12 +84,12 @@ bool is_command_valid(std::wstring_view line, bool direct_user_input) {
     if (direct_user_input && commands.contains(NEXT_LINE)) {
         return true;
     }
-    auto non_space = std::ranges::find_if_not(line, &std::iswspace);
+    const auto non_space = std::ranges::find_if_not(line, &std::iswspace);
     if (non_space == line.end()) {
         return false;
     }
 
-    auto cmd_end = std::find_if(non_space, line.end(), &std::iswspace);
+    const auto cmd_end = std::find_if(non_space, line.end(), &std::iswspace);
 
     std::wstring cmd(cmd_end - non_space, '\0');
     std::transform(non_space, cmd_end, cmd.begin(), &std::towlower);
@@ -97,7 +97,7 @@ bool is_command_valid(std::wstring_view line, bool direct_user_input) {
 }
 
 void run_command(std::wstring_view line) {
-    auto iter = commands.find(NEXT_LINE);
+    const auto iter = commands.find(NEXT_LINE);
     if (iter != commands.end()) {
         auto callback = std::move(iter->second);
         commands.erase(iter);
@@ -108,12 +108,12 @@ void run_command(std::wstring_view line) {
 
     // I realize we're redoing a bunch of work from above here, but meh.
     // Hopefully LTO gets it
-    auto non_space = std::ranges::find_if_not(line, &std::iswspace);
+    const auto non_space = std::ranges::find_if_not(line, &std::iswspace);
     if (non_space == line.end()) {
         return;
     }
 
-    auto cmd_end = std::find_if(non_space, line.end(), &std::iswspace);
+    const auto cmd_end = std::find_if(non_space, line.end(), &std::iswspace);
 
     std::wstring cmd(cmd_end - non_space, '\0');
     std::transform(non_space, cmd_end, cmd.begin(), &std::towlower);

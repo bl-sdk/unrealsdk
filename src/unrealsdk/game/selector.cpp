@@ -58,7 +58,7 @@ std::unique_ptr<AbstractHook> find_correct_hook(std::string_view executable) {
 }  // namespace
 
 std::unique_ptr<AbstractHook> select_based_on_executable(void) {
-    auto executable_filename = utils::get_executable().filename().string();
+    const auto executable_filename = utils::get_executable().filename().string();
     return find_correct_hook(
         config::get_str("unrealsdk.exe_override").value_or(executable_filename));
 }

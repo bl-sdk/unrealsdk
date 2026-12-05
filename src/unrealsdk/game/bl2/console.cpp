@@ -61,7 +61,7 @@ const std::wstring INJECT_CONSOLE_ID = L"unrealsdk_bl2_inject_console";
 // actually implemented directly in unrealscript (along most of the console mechanics).
 BoundFunction console_output_text{};
 
-bool say_bypass_hook(hook_manager::Details& hook) {
+bool say_bypass_hook(const hook_manager::Details& hook) {
     /*
     This is a native function so we don't have exact source, but we expect it's essentially:
     ```
@@ -84,7 +84,7 @@ bool say_bypass_hook(hook_manager::Details& hook) {
     return true;
 }
 
-bool say_crash_fix_hook(hook_manager::Details& hook) {
+bool say_crash_fix_hook(const hook_manager::Details& hook) {
     /*
     Reference unrealscript implementation:
     ```
@@ -116,8 +116,10 @@ bool say_crash_fix_hook(hook_manager::Details& hook) {
         spark_interface_prop->InterfaceClass()->find_func_and_validate(L"IsSparkEnabled"_fn);
 
     // Check if we're online, if so allow normal processing
-    if (BoundFunction{.func = is_spark_enabled_func,
-                      .object = engine->get<ZInterfaceProperty>(spark_interface_prop)}
+    if (BoundFunction{
+            .func = is_spark_enabled_func,
+            .object = engine->get<ZInterfaceProperty>(spark_interface_prop),
+        }
             .call<ZBoolProperty>()) {
         return false;
     }
@@ -129,9 +131,9 @@ bool say_crash_fix_hook(hook_manager::Details& hook) {
     static const auto time_format_prop =
         default_save_game_manager->Class()->find_prop_and_validate<ZStrProperty>(L"TimeFormat"_fn);
 
-    auto timestamp = BoundFunction{.func = get_timestamp_string_func, .object = hook.obj}
-                         .call<ZStrProperty, ZStrProperty>(
-                             default_save_game_manager->get<ZStrProperty>(time_format_prop));
+    const auto timestamp = BoundFunction{.func = get_timestamp_string_func, .object = hook.obj}
+                               .call<ZStrProperty, ZStrProperty>(
+                                   default_save_game_manager->get<ZStrProperty>(time_format_prop));
 
     static const auto pri_prop =
         hook.args->type->find_prop_and_validate<ZObjectProperty>(L"PRI"_fn);
@@ -154,7 +156,7 @@ bool say_crash_fix_hook(hook_manager::Details& hook) {
     return true;
 }
 
-bool console_command_hook(hook_manager::Details& hook) {
+bool console_command_hook(const hook_manager::Details& hook) {
     static const auto command_property =
         hook.args->type->find_prop_and_validate<ZStrProperty>(L"Command"_fn);
 
@@ -202,7 +204,7 @@ bool console_command_hook(hook_manager::Details& hook) {
         hook.obj->set<ZIntProperty>(history_cur_prop, history_top);
 
         // Increment bottom if needed
-        auto history_bot = hook.obj->get<ZIntProperty>(history_bot_prop);
+        const auto history_bot = hook.obj->get<ZIntProperty>(history_bot_prop);
         if ((history_bot == -1) || history_bot == history_top) {
             hook.obj->set<ZIntProperty>(history_bot_prop,
                                         (history_bot + 1) % history_prop->ArrayDim());
@@ -240,11 +242,11 @@ bool console_command_hook(hook_manager::Details& hook) {
     return true;
 }
 
-bool pc_console_command_hook(hook_manager::Details& hook) {
+bool pc_console_command_hook(const hook_manager::Details& hook) {
     static const auto command_property =
         hook.args->type->find_prop_and_validate<ZStrProperty>(L"Command"_fn);
 
-    auto line = hook.args->get<ZStrProperty>(command_property);
+    const auto line = hook.args->get<ZStrProperty>(command_property);
 
     // Conversely, this hook is explicitly not from console
     if (!commands::impl::is_command_valid(line, false)) {
@@ -261,7 +263,7 @@ bool pc_console_command_hook(hook_manager::Details& hook) {
     return true;
 }
 
-bool inject_console_hook(hook_manager::Details& hook) {
+bool inject_console_hook(const hook_manager::Details& hook) {
     hook_manager::remove_hook(INJECT_CONSOLE_FUNC, INJECT_CONSOLE_TYPE, INJECT_CONSOLE_ID);
 
     auto console = hook.obj->get<ZObjectProperty>(L"ViewportConsole"_fn);

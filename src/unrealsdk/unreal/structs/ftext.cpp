@@ -41,7 +41,8 @@ FText::operator std::wstring() const {
 #if UNREALSDK_FTEXT_FORMAT == UNREALSDK_FTEXT_FORMAT_TSHAREDPTR
 
 FText::operator std::wstring_view() const {
-    static auto idx = config::get_int("unrealsdk.ftext_get_display_string_vf_index").value_or(2);
+    static const auto idx =
+        config::get_int("unrealsdk.ftext_get_display_string_vf_index").value_or(2);
 
     auto text_data = this->data.obj;
     if (text_data == nullptr) {
@@ -60,7 +61,8 @@ FText::~FText() {
 #elif UNREALSDK_FTEXT_FORMAT == UNREALSDK_FTEXT_FORMAT_RAW_PTR
 
 FText::operator std::wstring_view() const {
-    static auto idx = config::get_int("unrealsdk.ftext_get_display_string_vf_index").value_or(4);
+    static const auto idx =
+        config::get_int("unrealsdk.ftext_get_display_string_vf_index").value_or(4);
 
     auto text_data = this->data;
     if (text_data == nullptr) {
@@ -71,7 +73,7 @@ FText::operator std::wstring_view() const {
 }
 
 FText::~FText() {
-    static auto idx = config::get_int("unrealsdk.ftext_destroy_data_vf_index").value_or(2);
+    static const auto idx = config::get_int("unrealsdk.ftext_destroy_data_vf_index").value_or(2);
 
     auto text_data = this->data;
     if (text_data != nullptr) {

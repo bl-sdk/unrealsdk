@@ -108,7 +108,7 @@ bool console_command_hook(const hook_manager::Details& hook) {
         hook.obj->set<ZIntProperty>(history_cur_prop, history_top);
 
         // Increment bottom if needed
-        auto history_bot = hook.obj->get<ZIntProperty>(history_bot_prop);
+        const auto history_bot = hook.obj->get<ZIntProperty>(history_bot_prop);
         if ((history_bot == -1) || history_bot == history_top) {
             hook.obj->set<ZIntProperty>(history_bot_prop,
                                         (history_bot + 1) % history_prop->ArrayDim());
@@ -150,7 +150,7 @@ bool pc_console_command_hook(const hook_manager::Details& hook) {
     static const auto command_property =
         hook.args->type->find_prop_and_validate<ZStrProperty>(L"Command"_fn);
 
-    auto line = hook.args->get<ZStrProperty>(command_property);
+    const auto line = hook.args->get<ZStrProperty>(command_property);
 
     // Conversely, this hook is explicitly not from console
     if (!commands::impl::is_command_valid(line, false)) {

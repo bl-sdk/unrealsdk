@@ -210,7 +210,7 @@ utils::IteratorProxy<UStruct::SuperFieldIterator> UStruct::superfields(void) con
 
 size_t UStruct::get_struct_size(void) const {
 #if UNREALSDK_USTRUCT_HAS_ALIGNMENT
-    auto min_alignment = this->MinAlignment();
+    const auto min_alignment = this->MinAlignment();
     return (this->PropertySize() + min_alignment - 1) & ~(min_alignment - 1);
 #else
     return this->PropertySize();
@@ -255,7 +255,7 @@ ZProperty* UStruct::find_prop(const FName& name) const {
 }
 
 UFunction* UStruct::find_func_and_validate(const FName& name) const {
-    auto result = this->find(name);
+    const auto result = this->find(name);
     if (result.is_ffield()) {
         throw std::invalid_argument("expected function but got property");
     }
@@ -263,7 +263,7 @@ UFunction* UStruct::find_func_and_validate(const FName& name) const {
 }
 
 bool UStruct::inherits(const UStruct* base_struct) const {
-    auto superfields = this->superfields();
+    const auto superfields = this->superfields();
     return std::ranges::find(superfields, base_struct) != superfields.end();
 }
 
