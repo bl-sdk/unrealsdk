@@ -69,7 +69,8 @@ uintptr_t sigscan(const uint8_t* bytes,
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                detour,
                uintptr_t addr,
                void* detour_func,
@@ -109,7 +110,8 @@ bool detour(uintptr_t addr, void* detour_func, void** original_func, std::string
 }
 #endif
 #ifdef UNREALSDK_EXPORTING
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                detour,
                uintptr_t addr,
                void* detour_func,

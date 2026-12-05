@@ -529,10 +529,10 @@ bool run_hooks_of_type(std::shared_ptr<Node> node, Type type, Details& hook) {
 #pragma region Public Interface
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, log_all_calls, bool should_log);
+UNREALSDK_CAPI(, void, log_all_calls, bool should_log);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, log_all_calls, bool should_log) {
+UNREALSDK_CAPI(, void, log_all_calls, bool should_log) {
     impl::log_all_calls(should_log);
 }
 #endif
@@ -541,10 +541,10 @@ void log_all_calls(bool should_log) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, inject_next_call);
+UNREALSDK_CAPI(, void, inject_next_call);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, inject_next_call) {
+UNREALSDK_CAPI(, void, inject_next_call) {
     impl::inject_next_call();
 }
 #endif
@@ -553,7 +553,8 @@ void inject_next_call(void) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                add_hook,
                const wchar_t* func,
                size_t func_size,
@@ -563,7 +564,8 @@ UNREALSDK_CAPI(bool,
                DLLSafeCallback&& callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                add_hook,
                const wchar_t* func,
                size_t func_size,
@@ -587,7 +589,8 @@ bool add_hook(std::wstring_view func,
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                has_hook,
                const wchar_t* func,
                size_t func_size,
@@ -596,7 +599,8 @@ UNREALSDK_CAPI(bool,
                size_t identifier_size);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                has_hook,
                const wchar_t* func,
                size_t func_size,
@@ -613,7 +617,8 @@ bool has_hook(std::wstring_view func, Type type, std::wstring_view identifier) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                remove_hook,
                const wchar_t* func,
                size_t func_size,
@@ -623,7 +628,8 @@ UNREALSDK_CAPI(bool,
 #endif
 #ifndef UNREALSDK_IMPORTING
 
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                remove_hook,
                const wchar_t* func,
                size_t func_size,

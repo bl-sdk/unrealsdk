@@ -18,10 +18,10 @@ utils::StringViewMap<std::wstring, DLLSafeCallback> commands{};
 const std::wstring NEXT_LINE{};
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool, add_command, const wchar_t* cmd, size_t size, DLLSafeCallback&& callback);
+UNREALSDK_CAPI(, bool, add_command, const wchar_t* cmd, size_t size, DLLSafeCallback&& callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool, add_command, const wchar_t* cmd, size_t size, DLLSafeCallback&& callback) {
+UNREALSDK_CAPI(, bool, add_command, const wchar_t* cmd, size_t size, DLLSafeCallback&& callback) {
     std::wstring lower_cmd(size, '\0');
     std::transform(cmd, cmd + size, lower_cmd.begin(), &std::towlower);
 
@@ -40,10 +40,10 @@ bool add_command(std::wstring_view cmd, const Callback& callback) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool, has_command, const wchar_t* cmd, size_t size);
+UNREALSDK_CAPI(, bool, has_command, const wchar_t* cmd, size_t size);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool, has_command, const wchar_t* cmd, size_t size) {
+UNREALSDK_CAPI(, bool, has_command, const wchar_t* cmd, size_t size) {
     std::wstring lower_cmd(size, '\0');
     std::transform(cmd, cmd + size, lower_cmd.begin(), &std::towlower);
     return commands.contains(lower_cmd);
@@ -55,10 +55,10 @@ bool has_command(std::wstring_view cmd) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool, remove_command, const wchar_t* cmd, size_t size);
+UNREALSDK_CAPI(, bool, remove_command, const wchar_t* cmd, size_t size);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool, remove_command, const wchar_t* cmd, size_t size) {
+UNREALSDK_CAPI(, bool, remove_command, const wchar_t* cmd, size_t size) {
     std::wstring lower_cmd(size, '\0');
     std::transform(cmd, cmd + size, lower_cmd.begin(), &std::towlower);
     auto iter = commands.find(lower_cmd);

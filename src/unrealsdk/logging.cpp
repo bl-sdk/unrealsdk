@@ -458,10 +458,10 @@ void init(const std::filesystem::path& file, bool unreal_console) {
 #pragma region C API Wrappers
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, enqueue_log_msg, const LogMessage* log);
+UNREALSDK_CAPI(, void, enqueue_log_msg, const LogMessage* log);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, enqueue_log_msg, const LogMessage* log) {
+UNREALSDK_CAPI(, void, enqueue_log_msg, const LogMessage* log) {
     impl::enqueue_log_msg(*log);
 }
 #endif
@@ -495,10 +495,10 @@ void log(Level level, std::wstring_view msg, std::string_view location, int line
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool, set_console_level, Level level);
+UNREALSDK_CAPI(, bool, set_console_level, Level level);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool, set_console_level, Level level) {
+UNREALSDK_CAPI(, bool, set_console_level, Level level) {
     return impl::set_console_level(level);
 }
 #endif
@@ -507,10 +507,10 @@ bool set_console_level(Level level) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, add_callback, log_callback callback);
+UNREALSDK_CAPI(, void, add_callback, log_callback callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, add_callback, log_callback callback) {
+UNREALSDK_CAPI(, void, add_callback, log_callback callback) {
     impl::add_callback(callback);
 }
 #endif
@@ -519,10 +519,10 @@ void add_callback(log_callback callback) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, remove_callback, log_callback callback);
+UNREALSDK_CAPI(, void, remove_callback, log_callback callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, remove_callback, log_callback callback) {
+UNREALSDK_CAPI(, void, remove_callback, log_callback callback) {
     impl::remove_callback(callback);
 }
 #endif

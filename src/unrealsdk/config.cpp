@@ -152,7 +152,8 @@ void load(void) {
 
 #ifdef UNREALSDK_EXPORTING
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_bool,
                const char* path,
                size_t path_size,
@@ -165,7 +166,8 @@ UNREALSDK_CAPI([[nodiscard]] bool,
     return true;
 }
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_int,
                const char* path,
                size_t path_size,
@@ -178,7 +180,8 @@ UNREALSDK_CAPI([[nodiscard]] bool,
     return true;
 }
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_str,
                const char* path,
                size_t path_size,
@@ -197,17 +200,20 @@ UNREALSDK_CAPI([[nodiscard]] bool,
 
 #ifdef UNREALSDK_IMPORTING
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_bool,
                const char* path,
                size_t path_size,
                bool* value);
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_int,
                const char* path,
                size_t path_size,
                int64_t* value);
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_str,
                const char* path,
                size_t path_size,
