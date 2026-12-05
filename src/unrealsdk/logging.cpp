@@ -18,7 +18,7 @@ struct OwnedLogMessage : public LogMessage {
     std::string location_str;
 
    public:
-    OwnedLogMessage(const LogMessage& log)
+    explicit OwnedLogMessage(const LogMessage& log)
         : LogMessage(log),
           msg_str{log.msg, log.msg_size},
           location_str{log.location, log.location_size} {}
@@ -59,7 +59,7 @@ std::vector<log_callback> all_log_callbacks{};
         std::unique_lock<std::mutex> pending_messages_lock(pending_messages_mutex);
         if (pending_messages.empty()) {
             pending_messages_available.wait(pending_messages_lock,
-                                            []() { return !pending_messages.empty(); });
+                                            [] { return !pending_messages.empty(); });
         }
 
         {
@@ -92,7 +92,7 @@ std::vector<log_callback> all_log_callbacks{};
  * @return The unix time milliseconds.
  */
 uint64_t unix_ms_now(void) {
-    auto time = std::chrono::system_clock::now();
+    const auto time = std::chrono::system_clock::now();
     return std::chrono::round<std::chrono::milliseconds>(time.time_since_epoch()).count();
 }
 
@@ -114,7 +114,7 @@ std::chrono::sys_time<std::chrono::milliseconds> time_from_unix_ms(uint64_t unix
  * @param level The log level
  * @return The level's name.
  */
-std::string get_level_name(Level level) {
+std::string_view get_level_name(Level level) {
     switch (level) {
         default:
         case Level::ERROR:
@@ -182,11 +182,11 @@ std::string truncate_leading_chunks(const std::string&& str,
     auto width = str.size();
     size_t start_pos = 0;
     while (width > max_width) {
-        auto next_separator_char = str.find_first_of(separators, start_pos);
+        const auto next_separator_char = str.find_first_of(separators, start_pos);
         if (next_separator_char == std::string::npos) {
             break;
         }
-        auto next_regular_char = str.find_first_not_of(separators, next_separator_char);
+        const auto next_regular_char = str.find_first_not_of(separators, next_separator_char);
         if (next_regular_char == std::string::npos) {
             break;
         }
@@ -327,11 +327,11 @@ void builtin_logger(const LogMessage* msg) {
     }
 
     if (external_console_handle != nullptr || log_file_stream) {
-        auto formatted = format_message(*msg);
+        const auto formatted = format_message(*msg);
 
         if (external_console_handle != nullptr) {
             if (external_console_colour) {
-                auto colourful = format_colourful_message(*msg);
+                const auto colourful = format_colourful_message(*msg);
                 WriteFile(external_console_handle, colourful.c_str(),
                           static_cast<DWORD>(colourful.size()), nullptr, nullptr);
             } else {
@@ -402,7 +402,7 @@ void init(const std::filesystem::path& file, bool unreal_console) {
     if (unreal_console) {
         auto config_level_str = config::get_str("unrealsdk.console_log_level");
         if (config_level_str.has_value()) {
-            auto config_level = get_level_from_string(*config_level_str);
+            const auto config_level = get_level_from_string(*config_level_str);
             if (config_level != Level::INVALID) {
                 unreal_console_level = config_level;
             }
@@ -434,7 +434,7 @@ void init(const std::filesystem::path& file, bool unreal_console) {
         }
 
         external_console_colour =
-            config::get_bool("unrealsdk.external_console_colour").value_or([]() {
+            config::get_bool("unrealsdk.external_console_colour").value_or([] {
                 // Wine's console apparently doesn't properly support ansi escape codes, but still
                 // makes the set mode call succeed, so if we detect wine just disable it by default
                 auto ntdll = GetModuleHandle("ntdll");
@@ -458,10 +458,10 @@ void init(const std::filesystem::path& file, bool unreal_console) {
 #pragma region C API Wrappers
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, enqueue_log_msg, const LogMessage* log);
+UNREALSDK_CAPI(, void, enqueue_log_msg, const LogMessage* log);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, enqueue_log_msg, const LogMessage* log) {
+UNREALSDK_CAPI(, void, enqueue_log_msg, const LogMessage* log) {
     impl::enqueue_log_msg(*log);
 }
 #endif
@@ -469,36 +469,40 @@ void log(Level level, std::string_view msg, std::string_view location, int line)
     // Important: get time asap
     auto now = unix_ms_now();
     // Rest can be in any order
-    const LogMessage log{.unix_time_ms = now,
-                         .level = level,
-                         .msg = msg.data(),
-                         .msg_size = msg.size(),
-                         .location = location.data(),
-                         .location_size = location.size(),
-                         .line = line,
-                         .thread_id = GetCurrentThreadId()};
+    const LogMessage log{
+        .unix_time_ms = now,
+        .level = level,
+        .msg = msg.data(),
+        .msg_size = msg.size(),
+        .location = location.data(),
+        .location_size = location.size(),
+        .line = line,
+        .thread_id = GetCurrentThreadId(),
+    };
     UNREALSDK_MANGLE(enqueue_log_msg)(&log);
 }
 void log(Level level, std::wstring_view msg, std::string_view location, int line) {
     auto now = unix_ms_now();
 
     auto narrow = utils::narrow(msg);
-    const LogMessage log{.unix_time_ms = now,
-                         .level = level,
-                         .msg = narrow.data(),
-                         .msg_size = narrow.size(),
-                         .location = location.data(),
-                         .location_size = location.size(),
-                         .line = line,
-                         .thread_id = GetCurrentThreadId()};
+    const LogMessage log{
+        .unix_time_ms = now,
+        .level = level,
+        .msg = narrow.data(),
+        .msg_size = narrow.size(),
+        .location = location.data(),
+        .location_size = location.size(),
+        .line = line,
+        .thread_id = GetCurrentThreadId(),
+    };
     UNREALSDK_MANGLE(enqueue_log_msg)(&log);
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool, set_console_level, Level level);
+UNREALSDK_CAPI(, bool, set_console_level, Level level);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool, set_console_level, Level level) {
+UNREALSDK_CAPI(, bool, set_console_level, Level level) {
     return impl::set_console_level(level);
 }
 #endif
@@ -507,10 +511,10 @@ bool set_console_level(Level level) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, add_callback, log_callback callback);
+UNREALSDK_CAPI(, void, add_callback, log_callback callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, add_callback, log_callback callback) {
+UNREALSDK_CAPI(, void, add_callback, log_callback callback) {
     impl::add_callback(callback);
 }
 #endif
@@ -519,10 +523,10 @@ void add_callback(log_callback callback) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, remove_callback, log_callback callback);
+UNREALSDK_CAPI(, void, remove_callback, log_callback callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, remove_callback, log_callback callback) {
+UNREALSDK_CAPI(, void, remove_callback, log_callback callback) {
     impl::remove_callback(callback);
 }
 #endif

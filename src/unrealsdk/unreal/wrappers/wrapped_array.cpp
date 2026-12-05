@@ -46,9 +46,9 @@ void WrappedArray::resize(size_t new_size) {
 
     // 0-initialize any new entries
     if (new_size > old_size) {
-        auto data_ptr = reinterpret_cast<uintptr_t>(this->base->data);
-        auto start = data_ptr + (old_size * this->type->ElementSize());
-        auto length = (new_size - old_size) * this->type->ElementSize();
+        const auto data_ptr = reinterpret_cast<uintptr_t>(this->base->data);
+        const auto start = data_ptr + (old_size * this->type->ElementSize());
+        const auto length = (new_size - old_size) * this->type->ElementSize();
         memset(reinterpret_cast<void*>(start), 0, length);
     }
 }

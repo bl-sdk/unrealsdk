@@ -11,8 +11,8 @@ std::string narrow(std::wstring_view wstr) {
         return {};
     }
 
-    auto num_chars = WideCharToMultiByte(CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()),
-                                         nullptr, 0, nullptr, nullptr);
+    const auto num_chars = WideCharToMultiByte(
+        CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), nullptr, 0, nullptr, nullptr);
     std::string ret(num_chars, '\0');
     if (WideCharToMultiByte(CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), ret.data(),
                             num_chars, nullptr, nullptr)
@@ -28,7 +28,7 @@ std::wstring widen(std::string_view str) {
         return {};
     }
 
-    auto num_chars =
+    const auto num_chars =
         MultiByteToWideChar(CP_UTF8, 0, str.data(), static_cast<int>(str.size()), nullptr, 0);
     std::wstring ret(num_chars, '\0');
 
@@ -52,7 +52,7 @@ namespace {
 std::filesystem::path get_module_path(HMODULE module) {
     // Use wchars here since it's the native path type on Windows, so won't need a conversion
     wchar_t buf[MAX_PATH];
-    auto num_chars = GetModuleFileNameW(module, &buf[0], ARRAYSIZE(buf));
+    const auto num_chars = GetModuleFileNameW(module, &buf[0], ARRAYSIZE(buf));
     if (num_chars == 0) {
         throw std::runtime_error("Failed to get get module filename!");
     }

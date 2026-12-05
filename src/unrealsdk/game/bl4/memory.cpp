@@ -87,7 +87,7 @@ constinit MultiPattern gmalloc_non_pgo_multi{GMALLOC_NON_PGO_SIG};
 }  // namespace bl4
 
 void BL4Hook::find_gmalloc(void) {
-    auto gmalloc_sig =
+    const auto gmalloc_sig =
         BL4Hook::choose_pattern(bl4::gmalloc_pgo_multi, bl4::gmalloc_non_pgo_multi, "GMalloc sig");
     volatile auto gmalloc_ptr = read_offset<FMalloc**>(gmalloc_sig);
     while (*gmalloc_ptr == nullptr) {

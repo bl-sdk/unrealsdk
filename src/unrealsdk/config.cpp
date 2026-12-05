@@ -40,7 +40,7 @@ std::filesystem::path get_base_config_file_path(void) {
 
     std::string filename = DEFAULT_CONFIG_FILE_NAME;
 
-    auto num_chars = GetEnvironmentVariableA(CONFIG_FILE_ENV_VAR, nullptr, 0);
+    const auto num_chars = GetEnvironmentVariableA(CONFIG_FILE_ENV_VAR, nullptr, 0);
     if (num_chars != 0) {
         // The size returned when the buffer is too small includes the null terminator
         std::string env_var_name(num_chars, '\0');
@@ -97,7 +97,8 @@ void recursive_merge_table(toml::table& base, const toml::table& overrides) {
 }  // namespace
 
 void load(void) {
-    auto load_config_file = [](const std::filesystem::path&& path) -> std::optional<toml::table> {
+    const auto load_config_file =
+        [](const std::filesystem::path&& path) -> std::optional<toml::table> {
         if (!std::filesystem::exists(path)) {
             return std::nullopt;
         }
@@ -152,7 +153,8 @@ void load(void) {
 
 #ifdef UNREALSDK_EXPORTING
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_bool,
                const char* path,
                size_t path_size,
@@ -165,7 +167,8 @@ UNREALSDK_CAPI([[nodiscard]] bool,
     return true;
 }
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_int,
                const char* path,
                size_t path_size,
@@ -178,7 +181,8 @@ UNREALSDK_CAPI([[nodiscard]] bool,
     return true;
 }
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_str,
                const char* path,
                size_t path_size,
@@ -197,17 +201,20 @@ UNREALSDK_CAPI([[nodiscard]] bool,
 
 #ifdef UNREALSDK_IMPORTING
 
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_bool,
                const char* path,
                size_t path_size,
                bool* value);
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_int,
                const char* path,
                size_t path_size,
                int64_t* value);
-UNREALSDK_CAPI([[nodiscard]] bool,
+UNREALSDK_CAPI([[nodiscard]],
+               bool,
                config_get_str,
                const char* path,
                size_t path_size,

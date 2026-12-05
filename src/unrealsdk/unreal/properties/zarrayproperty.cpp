@@ -51,7 +51,7 @@ void PropTraits<ZArrayProperty>::set(const ZArrayProperty* prop,
     }
 
     cast(inner, [&arr, &value]<typename T>(const T* inner) {
-        auto new_size = value.size();
+        const auto new_size = value.size();
         arr->resize(new_size, inner->ElementSize());
 
         for (size_t i = 0; i < new_size; i++) {

@@ -38,8 +38,10 @@ void FScriptDelegate::set_object(UObject* obj) {
         return std::nullopt;
     }
 
-    return BoundFunction{.func = obj->Class()->find_func_and_validate(this->func_name),
-                         .object = obj};
+    return BoundFunction{
+        .func = obj->Class()->find_func_and_validate(this->func_name),
+        .object = obj,
+    };
 }
 
 void FScriptDelegate::bind(const std::optional<BoundFunction>& func) {

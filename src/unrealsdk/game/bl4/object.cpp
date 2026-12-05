@@ -183,7 +183,7 @@ struct FStaticConstructObjectParameters {
 // NOLINTEND(readability-identifier-naming, readability-magic-numbers)
 UNREALSDK_UNREAL_STRUCT_PADDING_POP()
 
-using construct_obj_func = UObject* (*)(FStaticConstructObjectParameters * params);
+using construct_obj_func = UObject* (*)(FStaticConstructObjectParameters* params);
 construct_obj_func construct_obj_ptr;
 
 const constexpr Pattern<41> CONSTRUCT_OBJECT_PGO_PATTERN{

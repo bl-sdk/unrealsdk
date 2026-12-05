@@ -23,7 +23,7 @@ UNREALSDK_DEFINE_FIELDS_SOURCE_FILE(FField, UNREALSDK_FFIELD_FIELDS);
 }
 [[nodiscard]] bool FFieldClass::inherits(const UStruct* base_class) const {
     // HACK: assume the UStructs have the same name as their associated FFieldClass
-    auto name = base_class->Name();
+    const auto name = base_class->Name();
 
     auto cls = this;
     do {

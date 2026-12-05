@@ -39,8 +39,8 @@ const constexpr auto MAX_HISTORY_ENTRIES = 50;
 UObject* console = nullptr;
 
 void static_uconsole_output_text(const std::wstring& str) {
-    static auto idx = config::get_int("unrealsdk.uconsole_output_text_vf_index")
-                          .value_or(88);  // NOLINT(readability-magic-numbers)
+    static const auto idx = config::get_int("unrealsdk.uconsole_output_text_vf_index")
+                                .value_or(88);  // NOLINT(readability-magic-numbers)
 
     if (console == nullptr) {
         return;
@@ -107,11 +107,11 @@ void console_command_hook(UObject* console_obj, UnmanagedFString* raw_line) {
                     // If the entry to drop is right at the end of the array, don't bother moving
                     // anything, just lower the count
                     if (dropped_idx != (history_size - 1)) {
-                        auto data = reinterpret_cast<uintptr_t>(history_buffer.base->data);
-                        auto element_size = history_buffer.type->ElementSize();
+                        const auto data = reinterpret_cast<uintptr_t>(history_buffer.base->data);
+                        const auto element_size = history_buffer.type->ElementSize();
 
-                        auto dest = data + (dropped_idx * element_size);
-                        auto remaining_size = (history_size - dropped_idx) * element_size;
+                        const auto dest = data + (dropped_idx * element_size);
+                        const auto remaining_size = (history_size - dropped_idx) * element_size;
                         memmove(reinterpret_cast<void*>(dest),
                                 reinterpret_cast<void*>(dest + element_size), remaining_size);
                     }
@@ -162,7 +162,7 @@ void console_command_hook(UObject* console_obj, UnmanagedFString* raw_line) {
     console_command_ptr(console_obj, raw_line);
 }
 
-bool inject_console_hook(hook_manager::Details& hook) {
+bool inject_console_hook(const hook_manager::Details& hook) {
     hook_manager::remove_hook(INJECT_CONSOLE_FUNC, INJECT_CONSOLE_TYPE, INJECT_CONSOLE_ID);
     LOG(INFO, "Injecting console");
 
@@ -180,7 +180,7 @@ bool inject_console_hook(hook_manager::Details& hook) {
 
     console->set<ZObjectProperty>(L"ConsoleTargetPlayer"_fn, local_player);
 
-    static auto console_command_vf_idx =
+    static const auto console_command_vf_idx =
         config::get_int("unrealsdk.uconsole_console_command_vf_index")
             .value_or(86);  // NOLINT(readability-magic-numbers)
 
@@ -194,7 +194,7 @@ bool inject_console_hook(hook_manager::Details& hook) {
 
     // There isn't really a good path to the input settings class, which should be a singleton, so
     // just search through gobjects for the default object ¯\_(ツ)_/¯
-    auto input_settings_fn = L"InputSettings"_fn;
+    const auto input_settings_fn = L"InputSettings"_fn;
     for (const auto& inner_obj : gobjects()) {
         if (inner_obj->Class()->Name() != input_settings_fn) {
             continue;

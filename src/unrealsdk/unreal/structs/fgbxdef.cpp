@@ -9,7 +9,7 @@
 namespace unrealsdk::unreal {
 
 UScriptStruct* FGbxDef::get_type(void) const {
-    static auto idx = config::get_int("unrealsdk.fgbxdef_gettype_vf_index").value_or(1);
+    static const auto idx = config::get_int("unrealsdk.fgbxdef_gettype_vf_index").value_or(1);
 
     auto type = reinterpret_cast<UObject* (*)(const void*)>(this->vftable[idx])(this);
     if (type == nullptr) {

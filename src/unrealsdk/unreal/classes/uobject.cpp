@@ -97,7 +97,7 @@ void UObject::post_edit_change_property(const FName& name) const {
 void UObject::post_edit_change_property(ZProperty* prop) const {
     FPropertyChangedEvent event{prop};
 
-    static auto idx =
+    static const auto idx =
         config::get_int<size_t>("unrealsdk.uobject_post_edit_change_property_vf_index")
             .value_or(UNREALSDK_DEFAULT_POST_EDIT_CHANGE_PROPERTY_VF_IDX);
 
@@ -109,7 +109,7 @@ void UObject::post_edit_change_chain_property(ZProperty* prop,
     FEditPropertyChain edit_chain{chain};
     FPropertyChangedChainEvent event{prop, &edit_chain};
 
-    static auto idx =
+    static const auto idx =
         config::get_int<size_t>("unrealsdk.uobject_post_edit_change_chain_property_vf_index")
             .value_or(UNREALSDK_DEFAULT_POST_EDIT_CHANGE_CHAIN_PROPERTY_VF_IDX);
     this->call_virtual_function<void, FPropertyChangedEvent*>(idx, &event);

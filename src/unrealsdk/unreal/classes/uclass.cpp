@@ -21,7 +21,7 @@ bool UClass::implements(const UClass* iface, FImplementedInterface* impl_out) co
         auto cls = reinterpret_cast<const UClass*>(superfield);
 
         // For each interface on that class
-        for (auto our_iface : cls->Interfaces()) {
+        for (const auto our_iface : cls->Interfaces()) {
             // If the interface matches
             if (our_iface.Class == iface) {
                 // Output the implementation, if necessary

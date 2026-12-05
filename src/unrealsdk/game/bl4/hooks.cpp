@@ -46,15 +46,17 @@ namespace {
 
 void call_function_hook(UObject* obj, FFrame* stack, void* result, UFunction* func) {
     try {
-        auto data = hook_manager::impl::preprocess_hook(L"CallFunction", func, obj);
+        const auto data = hook_manager::impl::preprocess_hook(L"CallFunction", func, obj);
         if (data != nullptr) {
             WrappedStruct args{func};
             auto original_code = stack->extract_current_args(args);
 
-            hook_manager::Details hook{.obj = obj,
-                                       .args = &args,
-                                       .ret = {func->find_return_param()},
-                                       .func = {.func = func, .object = obj}};
+            hook_manager::Details hook{
+                .obj = obj,
+                .args = &args,
+                .ret = {func->find_return_param()},
+                .func = {.func = func, .object = obj},
+            };
 
             const bool block_execution =
                 hook_manager::impl::run_hooks_of_type(data, hook_manager::Type::PRE, hook);
@@ -149,15 +151,17 @@ namespace {
 
 void process_event_hook(UObject* obj, UFunction* func, void* params) {
     try {
-        auto data = hook_manager::impl::preprocess_hook(L"ProcessEvent", func, obj);
+        const auto data = hook_manager::impl::preprocess_hook(L"ProcessEvent", func, obj);
         if (data != nullptr) {
             // Copy args so that hooks can't modify them, for parity with call function
             const WrappedStruct args_base{func, params};
             WrappedStruct args = args_base.copy_params_only();
-            hook_manager::Details hook{.obj = obj,
-                                       .args = &args,
-                                       .ret = {func->find_return_param()},
-                                       .func = {.func = func, .object = obj}};
+            hook_manager::Details hook{
+                .obj = obj,
+                .args = &args,
+                .ret = {func->find_return_param()},
+                .func = {.func = func, .object = obj},
+            };
 
             const bool block_execution =
                 hook_manager::impl::run_hooks_of_type(data, hook_manager::Type::PRE, hook);
@@ -211,7 +215,7 @@ void BL4Hook::hook_process_event_and_wait_for_unpack(void) {
     //       sigscan until it works (or timeout). This is normally the first sigscan.
     const auto timeout = std::chrono::steady_clock::now() + std::chrono::seconds{30};
     while (std::chrono::steady_clock::now() < timeout) {
-        auto process_event_addr = PROCESS_EVENT_SIG.sigscan_nullable();
+        const auto process_event_addr = PROCESS_EVENT_SIG.sigscan_nullable();
         if (process_event_addr == 0) {
             const constexpr auto sleep_time = std::chrono::milliseconds{50};
             std::this_thread::sleep_for(sleep_time);

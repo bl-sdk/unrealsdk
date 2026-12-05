@@ -165,7 +165,7 @@ void inject_next_call(void) {
  * @return The FName we expect it's object to use.
  */
 FName extract_func_obj_name(std::wstring_view func) {
-    auto idx = func.find_last_of(L".:");
+    const auto idx = func.find_last_of(L".:");
     if (idx == std::wstring_view::npos) {
         return FName{std::wstring{func}};
     }
@@ -176,9 +176,9 @@ bool add_hook(std::wstring_view func,
               Type type,
               std::wstring_view identifier,
               DLLSafeCallback&& callback) {
-    auto fname = extract_func_obj_name(func);
+    const auto fname = extract_func_obj_name(func);
 
-    auto hash_idx = get_table_index(fname);
+    const auto hash_idx = get_table_index(fname);
     auto node = hooks_hash_table.at(hash_idx);
     if (node == nullptr) {
         // This function isn't in the hash table, can just add directly.
@@ -235,9 +235,9 @@ bool add_hook(std::wstring_view func,
 }
 
 bool has_hook(std::wstring_view func, Type type, std::wstring_view identifier) {
-    auto fname = extract_func_obj_name(func);
+    const auto fname = extract_func_obj_name(func);
 
-    auto hash_idx = get_table_index(fname);
+    const auto hash_idx = get_table_index(fname);
     auto node = hooks_hash_table.at(hash_idx);
     if (node == nullptr) {
         // This function isn't even in the hash table
@@ -284,9 +284,9 @@ bool has_hook(std::wstring_view func, Type type, std::wstring_view identifier) {
 }
 
 bool remove_hook(std::wstring_view func, Type type, std::wstring_view identifier) {
-    auto fname = extract_func_obj_name(func);
+    const auto fname = extract_func_obj_name(func);
 
-    auto hash_idx = get_table_index(fname);
+    const auto hash_idx = get_table_index(fname);
     auto node = hooks_hash_table.at(hash_idx);
     if (node == nullptr) {
         // This function isn't even in the hash table
@@ -435,20 +435,18 @@ std::shared_ptr<Node> preprocess_hook(std::wstring_view source,
     // Want to delay filling this, but if we're logging all calls we need it straight away
     std::wstring func_name{};
 
-    if (should_log_all_calls) {
-        // Extra safety check
-        if (log_all_calls_stream.is_open()) {
-            func_name = func->get_path_name();
-            auto obj_name = obj->get_path_name();
+    // Double check the stream for extra safety
+    if (should_log_all_calls && log_all_calls_stream.is_open()) {
+        func_name = func->get_path_name();
+        const auto obj_name = obj->get_path_name();
 
-            const std::scoped_lock lock(log_all_calls_stream_mutex);
-            log_all_calls_stream << source << L'\t' << func_name << L'\t' << obj_name << L'\n';
-        }
+        const std::scoped_lock lock(log_all_calls_stream_mutex);
+        log_all_calls_stream << source << L'\t' << func_name << L'\t' << obj_name << L'\n';
     }
 
-    auto fname = func->Name();
+    const auto fname = func->Name();
 
-    auto hash_idx = get_table_index(fname);
+    const auto hash_idx = get_table_index(fname);
     auto node = hooks_hash_table.at(hash_idx);
     if (node == nullptr) {
         // This function isn't even in the hash table
@@ -529,10 +527,10 @@ bool run_hooks_of_type(std::shared_ptr<Node> node, Type type, Details& hook) {
 #pragma region Public Interface
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, log_all_calls, bool should_log);
+UNREALSDK_CAPI(, void, log_all_calls, bool should_log);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, log_all_calls, bool should_log) {
+UNREALSDK_CAPI(, void, log_all_calls, bool should_log) {
     impl::log_all_calls(should_log);
 }
 #endif
@@ -541,10 +539,10 @@ void log_all_calls(bool should_log) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(void, inject_next_call);
+UNREALSDK_CAPI(, void, inject_next_call);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(void, inject_next_call) {
+UNREALSDK_CAPI(, void, inject_next_call) {
     impl::inject_next_call();
 }
 #endif
@@ -553,7 +551,8 @@ void inject_next_call(void) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                add_hook,
                const wchar_t* func,
                size_t func_size,
@@ -563,7 +562,8 @@ UNREALSDK_CAPI(bool,
                DLLSafeCallback&& callback);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                add_hook,
                const wchar_t* func,
                size_t func_size,
@@ -587,7 +587,8 @@ bool add_hook(std::wstring_view func,
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                has_hook,
                const wchar_t* func,
                size_t func_size,
@@ -596,7 +597,8 @@ UNREALSDK_CAPI(bool,
                size_t identifier_size);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                has_hook,
                const wchar_t* func,
                size_t func_size,
@@ -613,7 +615,8 @@ bool has_hook(std::wstring_view func, Type type, std::wstring_view identifier) {
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                remove_hook,
                const wchar_t* func,
                size_t func_size,
@@ -623,7 +626,8 @@ UNREALSDK_CAPI(bool,
 #endif
 #ifndef UNREALSDK_IMPORTING
 
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                remove_hook,
                const wchar_t* func,
                size_t func_size,

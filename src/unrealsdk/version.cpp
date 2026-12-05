@@ -4,10 +4,10 @@
 namespace unrealsdk {
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(uint32_t, get_version);
+UNREALSDK_CAPI(, uint32_t, get_version);
 #endif
 #ifndef UNREALSDK_IMPORTING
-UNREALSDK_CAPI(uint32_t, get_version) {
+UNREALSDK_CAPI(, uint32_t, get_version) {
     // NOLINTNEXTLINE(readability-magic-numbers)
     return (VERSION_MAJOR & 0xFF) << 16 | (VERSION_MINOR & 0xFF) << 8 | (VERSION_PATCH & 0xFF);
 }
@@ -32,7 +32,7 @@ const std::string VERSION_STR = std::format("unrealsdk v{}.{}.{} ({}{})",
 }  // namespace
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI([[nodiscard]] const char*, get_version_str);
+UNREALSDK_CAPI([[nodiscard]], const char*, get_version_str);
 #endif
 #ifdef UNREALSDK_IMPORTING
 const std::string& get_version_string(void) {
@@ -46,7 +46,7 @@ const std::string& get_version_string(void) {
 }
 #endif
 #ifdef UNREALSDK_EXPORTING
-UNREALSDK_CAPI([[nodiscard]] const char*, get_version_str) {
+UNREALSDK_CAPI([[nodiscard]], const char*, get_version_str) {
     return VERSION_STR.data();
 }
 #endif

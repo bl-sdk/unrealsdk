@@ -28,7 +28,7 @@ UObject* WeakPointer::operator*(void) const {
     if (this->obj_addr == 0) {
         return nullptr;
     }
-    auto gobjects = unrealsdk::gobjects();
+    const auto gobjects = unrealsdk::gobjects();
     if (this->index >= gobjects.size()) {
         return nullptr;
     }

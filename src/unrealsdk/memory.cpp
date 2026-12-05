@@ -25,7 +25,7 @@ std::pair<uintptr_t, size_t> get_exe_range(void) {
     auto dos_header = reinterpret_cast<IMAGE_DOS_HEADER*>(allocation_base);
     auto nt_header = reinterpret_cast<IMAGE_NT_HEADERS*>(reinterpret_cast<uint8_t*>(allocation_base)
                                                          + dos_header->e_lfanew);
-    auto module_length = nt_header->OptionalHeader.SizeOfImage;
+    const auto module_length = nt_header->OptionalHeader.SizeOfImage;
 
     range = {reinterpret_cast<uintptr_t>(allocation_base), module_length};
 
@@ -69,7 +69,8 @@ uintptr_t sigscan(const uint8_t* bytes,
 }
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                detour,
                uintptr_t addr,
                void* detour_func,
@@ -109,7 +110,8 @@ bool detour(uintptr_t addr, void* detour_func, void** original_func, std::string
 }
 #endif
 #ifdef UNREALSDK_EXPORTING
-UNREALSDK_CAPI(bool,
+UNREALSDK_CAPI(,
+               bool,
                detour,
                uintptr_t addr,
                void* detour_func,

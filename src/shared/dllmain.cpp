@@ -5,8 +5,6 @@
 
 namespace {
 
-HMODULE this_module;
-
 /**
  * @brief Main startup thread.
  * @note Instance of `LPTHREAD_START_ROUTINE`.
@@ -36,7 +34,6 @@ DWORD WINAPI startup_thread(LPVOID /*unused*/) {
 BOOL APIENTRY DllMain(HMODULE h_module, DWORD ul_reason_for_call, LPVOID /*unused*/) {
     switch (ul_reason_for_call) {
         case DLL_PROCESS_ATTACH:
-            this_module = h_module;
             DisableThreadLibraryCalls(h_module);
             CreateThread(nullptr, 0, &startup_thread, nullptr, 0, nullptr);
             break;

@@ -65,7 +65,7 @@ void WrappedMulticastDelegate::call(WrappedStruct& params) const {
 
 void WrappedMulticastDelegate::push_back(const BoundFunction& func) const {
     FScriptDelegate::validate_signature(func, this->signature);
-    auto size = this->base->size();
+    const auto size = this->base->size();
     this->base->resize(size + 1);
     this->base->data[size].bind(func);
 }

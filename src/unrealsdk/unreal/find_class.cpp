@@ -25,7 +25,7 @@ NamedClassCache cache;
 }  // namespace
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI([[nodiscard]] UClass*, find_class_fname, const FName* name);
+UNREALSDK_CAPI([[nodiscard]], UClass*, find_class_fname, const FName* name);
 #endif
 #ifdef UNREALSDK_IMPORTING
 UClass* find_class(const FName& name) {
@@ -37,13 +37,13 @@ UClass* find_class(const FName& name) {
 }
 #endif
 #ifdef UNREALSDK_EXPORTING
-UNREALSDK_CAPI([[nodiscard]] UClass*, find_class_fname, const FName* name) {
+UNREALSDK_CAPI([[nodiscard]], UClass*, find_class_fname, const FName* name) {
     return find_class(*name);
 }
 #endif
 
 #ifdef UNREALSDK_SHARED
-UNREALSDK_CAPI([[nodiscard]] UClass*, find_class_cstr, const wchar_t* name, size_t name_size);
+UNREALSDK_CAPI([[nodiscard]], UClass*, find_class_cstr, const wchar_t* name, size_t name_size);
 #endif
 #ifdef UNREALSDK_IMPORTING
 UClass* find_class(std::wstring_view name) {
@@ -55,7 +55,7 @@ UClass* find_class(std::wstring_view name) {
 }
 #endif
 #ifdef UNREALSDK_EXPORTING
-UNREALSDK_CAPI([[nodiscard]] UClass*, find_class_cstr, const wchar_t* name, size_t name_size) {
+UNREALSDK_CAPI([[nodiscard]], UClass*, find_class_cstr, const wchar_t* name, size_t name_size) {
     return find_class(std::wstring_view{name, name_size});
 }
 #endif

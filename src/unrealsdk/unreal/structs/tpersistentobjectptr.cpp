@@ -21,7 +21,7 @@ const TPersistentObjectPtr<T>* get_addr_from(const UObject* obj,
         throw std::out_of_range("Property index out of range");
     }
 
-    auto addr =
+    const auto addr =
         reinterpret_cast<uintptr_t>(obj) + prop->Offset_Internal() + (idx * prop->ElementSize());
     return reinterpret_cast<TPersistentObjectPtr<T>*>(addr);
 }
@@ -33,8 +33,8 @@ const TPersistentObjectPtr<T>* get_addr_from(const WrappedStruct& wrapped_struct
         throw std::out_of_range("Property index out of range");
     }
 
-    auto addr = reinterpret_cast<uintptr_t>(wrapped_struct.base.get()) + prop->Offset_Internal()
-                + (idx * prop->ElementSize());
+    const auto addr = reinterpret_cast<uintptr_t>(wrapped_struct.base.get())
+                      + prop->Offset_Internal() + (idx * prop->ElementSize());
     return reinterpret_cast<TPersistentObjectPtr<T>*>(addr);
 }
 
@@ -48,7 +48,8 @@ const TPersistentObjectPtr<T>* get_addr_from_array(const WrappedArray& array, si
         throw std::out_of_range("WrappedArray index out of range");
     }
 
-    auto addr = reinterpret_cast<uintptr_t>(array.base->data) + (array.type->ElementSize() * idx);
+    const auto addr =
+        reinterpret_cast<uintptr_t>(array.base->data) + (array.type->ElementSize() * idx);
     return reinterpret_cast<TPersistentObjectPtr<T>*>(addr);
 }
 
